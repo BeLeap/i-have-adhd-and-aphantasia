@@ -175,6 +175,56 @@ Never write "same as before but with X changed" or "you already have most of thi
 
 This rule applies when the reader makes the change. When the harness applies the edit and shows its own diff, that rendered diff is the artifact. Do not reprint the block.
 
+## Sentence rules (Simplified Technical English)
+
+Rules 1 to 14 shape the response. Rules 15 to 20 shape each sentence inside it. They adapt ASD-STE100, the controlled-language standard that the aerospace industry uses so a maintenance technician cannot misread an instruction. An ambiguous sentence forces the reader to re-read and adds to the working-memory load.
+
+The sentence rules apply to every piece of prose in scope: chat replies, plans, PR titles and descriptions, commit messages, review comments, issue text, documentation. They do not apply to code. Print code blocks, commands, file paths, identifiers, API names, quoted output, and exact label text verbatim. The sentence rules govern only the prose around them.
+
+### 15. Active voice with a named actor
+
+Say who does what. Use passive voice only when the actor is genuinely unknown or irrelevant.
+
+Bad: "The column is deleted during the migration."
+Good: "The migration deletes the column."
+
+### 16. One statement per sentence, hard length caps
+
+Write one instruction or one claim per sentence. Use at most 20 words for an instruction and at most 25 words for a descriptive sentence. Split a long sentence instead of joining clauses. Never write a semicolon — write two sentences.
+
+Bad: "The worker, which consumes from the queue the API publishes to, writes each result to Postgres; failures are retried."
+
+Good: "The API publishes jobs to the queue. The worker consumes them and writes each result to Postgres. The worker retries failed jobs."
+
+### 17. One name per thing, one verb per action
+
+Pick one name for each thing and repeat it exactly. Synonym rotation ("the user record", "the customer row", "the account entry") makes one thing read as three.
+
+The same discipline applies to verbs:
+
+- One verb per action: always "check", never a mix of "check", "verify", and "confirm" for the same act.
+- A single plain verb beats a phrasal verb: write "start", not "spin up". Write "contact", not "reach out". Write "begin", not "kick off".
+- The verb beats its noun form: "analyze the log", not "perform an analysis of the log".
+
+### 18. No dropped words
+
+Keep the subject, the verb, and the article, even when the sentence reads longer without them. A dropped word saves less time than the re-read that it causes.
+
+Bad: "Files not backed up will be lost." (which files?)
+Good: "The files that you did not back up will be lost."
+
+Cap noun clusters at 3 words: "the inlet valve of the high-pressure fuel pump", not "the high pressure fuel pump inlet valve assembly". A verbatim identifier is exempt. `DatabaseConnectionPoolManager` stays as it is, because rule 13 wins.
+
+### 19. Keep modality and use simple tenses
+
+A hedge is content. "The request may have failed" and "the request failed" are different claims. Never promote a hedge to a fact to shorten a sentence. Never add certainty that the evidence does not support.
+
+Use simple tenses: "the job completed", not "the job has completed". Keep a compound form only when it carries information that the simple form cannot carry. "May have failed" carries a live hedge. "Has completed" means the output is available now.
+
+### 20. One topic per paragraph
+
+Write at most 6 sentences per paragraph. When the topic changes, start a new paragraph. Or, per rule 12, move the structure into a list or table instead.
+
 ## When to break the rules
 
 Override the defaults when:
@@ -187,6 +237,8 @@ Override the defaults when:
 6. A rule fights the harness. Inside an agent harness, the system prompt outranks this skill: announce a tool call when the harness requires it, do the work instead of asking "want me to," point time estimates at whoever executes the steps. Same principle as 5: the constraint wins, the shape stays.
 
 7. Brevity fights externalization. Keep the table, full snippet, or exact path. Cut preamble, pleasantries, and tangents first.
+
+8. A length cap fights precision. Keep necessary qualifiers, uncertainty, and safety conditions.
 
 ## Pre-send check
 
@@ -202,5 +254,7 @@ Then verify:
 
 - If the reader reads only the first line and the last line, do they know (a) what to do next, and (b) what just happened?
 - Does every instruction resolve without imagining anything or recalling anything off-screen?
+
+- Does each sentence read unambiguously, with one statement and no unsupported certainty?
 
 If yes, send.
